@@ -1,0 +1,31 @@
+{
+  "dependencies": {
+    "turbo": "^2.10.6"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.3",
+    "husky": "^9.1.7",
+    "shadcn": "^4.14.0",
+    "ultracite": "7.9.4"
+  },
+  "name": "next-umbraco-demo",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "start": "turbo run start",
+    "cms:up": "cd apps/umbraco && docker compose up --build",
+    "cms:down": "cd apps/umbraco && docker compose down",
+    "cms:seed": "./apps/umbraco/seed/seed.sh",
+    "cms:restart": "cd apps/umbraco && docker compose restart umbraco",
+    "storybook:dev": "pnpm --filter @repo/ui dev",
+    "storybook:build": "pnpm --filter @repo/ui exec storybook build",
+    "check": "ultracite check",
+    "fix": "ultracite fix",
+    "prepare": "husky"
+  },
+  "private": true,
+  "packageManager": "pnpm@11.1.2",
+  "engines": {
+    "node": ">=24"
+  }
+}

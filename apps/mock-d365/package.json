@@ -1,0 +1,21 @@
+{
+  "name": "mock-d365",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/server.ts",
+    "build": "tsc --noEmit",
+    "start": "node src/server.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "express": "catalog:"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/express": "catalog:",
+    "@types/node": "catalog:node24",
+    "typescript": "catalog:"
+  }
+}

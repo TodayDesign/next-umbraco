@@ -1,0 +1,19 @@
+{
+  "name": "Next.js Headless Preview",
+  "version": "1.0.0",
+  "extensions": [
+    {
+      "type": "workspaceActionMenuItem",
+      "kind": "previewOption",
+      "alias": "Nextjs.WorkspaceActionMenuItem.SaveAndPreview",
+      "name": "Save And Preview (Next.js)",
+      "forWorkspaceActions": "Umb.WorkspaceAction.Document.SaveAndPreview",
+      "weight": 1100,
+      "overwrites": ["Umb.Document.WorkspaceActionMenuItem.SaveAndPreview"],
+      "meta": {
+        "label": "#buttons_saveAndPreview",
+        "urlProviderAlias": "nextjsPreview"
+      }
+    }
+  ]
+}

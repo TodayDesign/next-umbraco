@@ -1,0 +1,19 @@
+{
+  "name": "D365 Segment Picker",
+  "version": "1.0.0",
+  "extensions": [
+    {
+      "type": "propertyEditorUi",
+      "alias": "D365.PropertyEditorUi.SegmentPicker",
+      "name": "D365 Segment Picker Property Editor UI",
+      "element": "/App_Plugins/D365SegmentPicker/d365-segment-picker.element.js",
+      "meta": {
+        "label": "D365 Segment Picker",
+        "propertyEditorSchemaAlias": "Umbraco.Plain.String",
+        "icon": "icon-users",
+        "group": "pickers",
+        "supportsReadOnly": true
+      }
+    }
+  ]
+}

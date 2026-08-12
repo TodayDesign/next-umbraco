@@ -1,0 +1,56 @@
+services:
+  umbraco:
+    build: .
+    image: umbraco-mssql
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+    # DB may not be accepting connections the instant the container starts;
+    # Umbraco's unattended install fails fast, so restart until the DB is up.
+    restart: on-failure
+    environment:
+      # SQL Server connection — overrides ConnectionStrings in appsettings.json.
+      # Host "db" is the service name below, resolved on the compose network.
+      ConnectionStrings__umbracoDbDSN: "Server=db;Database=UmbracoEngage;User Id=sa;Password=ChangeThis1234!;TrustServerCertificate=True;"
+      ConnectionStrings__umbracoDbDSN_ProviderName: "Microsoft.Data.SqlClient"
+      # Verifies the X-Member-Claims JWT from the Next.js app. Must match its
+      # MEMBER_CLAIMS_SECRET. Sourced from apps/umbraco/.env (git-ignored) so the real
+      # value is never committed — see .env.example. Personalisation fails closed if unset.
+      D365__ClaimsSecret: "${D365_CLAIMS_SECRET:-}"
+      # Where Umbraco reaches the Next.js app to invalidate its cache on publish. Deliberately
+      # NOT localhost: inside this container that is Umbraco itself. Nextjs:PreviewUrl stays as
+      # the browser-facing origin for the back-office preview link.
+      Nextjs__RevalidateUrl: "http://host.docker.internal:3000"
+    volumes:
+      # Persists media + temp across restarts (git-ignored). The DB now lives in
+      # the "db" service, not here.
+      - ./_data:/app/umbraco/Data
+      # Schema/content as files. Committed to git — uSync imports these at startup,
+      # so a fresh machine with an empty DB rebuilds the "Page" type and everything else.
+      - ./uSync:/app/uSync
+
+  db:
+    # Azure SQL Edge runs natively on arm64 (Apple Silicon). Umbraco Engage
+    # requires SQL Server and does NOT support SQLite.
+    image: mcr.microsoft.com/azure-sql-edge:latest
+    ports:
+      - "1433:1433"
+    environment:
+      ACCEPT_EULA: "1"
+      MSSQL_SA_PASSWORD: "ChangeThis1234!"
+    volumes:
+      # Persists the SQL Server data files across restarts. A NAMED VOLUME, not a
+      # bind mount: SQL Server's .mdf/.ldf need real filesystem semantics (sparse
+      # files, unbuffered/O_DIRECT writes, byte-range locks) that the macOS ->
+      # virtiofs bridge does not reproduce faithfully. Bind-mounting them onto the
+      # host is slow and a known source of corruption on Docker Desktop/Colima.
+      # This keeps them on the VM's native ext4.
+      #
+      # Inspect or reset with:
+      #   docker volume inspect umbraco_mssql-data
+      #   docker compose down -v          # deletes the DB; uSync rebuilds on boot
+      - mssql-data:/var/opt/mssql
+
+volumes:
+  mssql-data:

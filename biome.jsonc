@@ -1,0 +1,22 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "extends": [
+    "ultracite/biome/core",
+    "ultracite/biome/react",
+    "ultracite/biome/next"
+  ],
+  "files": {
+    "ignoreUnknown": false,
+    "includes": ["!**/packages/ui/*"]
+  },
+  "overrides": [
+    {
+      // .NET's configuration reader parses appsettings with JsonCommentHandling.Skip, so comments
+      // are valid there even though the extension is plain `.json`. Biome assumes strict JSON and
+      // fails the file outright. Scoped to these files rather than loosened globally — everywhere
+      // else, a comment in a `.json` really is a mistake.
+      "includes": ["apps/umbraco/**/appsettings*.json"],
+      "json": { "parser": { "allowComments": true } }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "D365 Segment Rule",
+  "version": "1.0.0",
+  "extensions": [
+    {
+      "type": "backofficeEntryPoint",
+      "alias": "D365.BackofficeEntryPoint",
+      "name": "D365 Segment Rule Entry Point",
+      "js": "/App_Plugins/D365SegmentRule/d365-segment-rule.element.js"
+    },
+    {
+      "type": "engageSegmentRule",
+      "alias": "D365.Segment.Rule.D365Segment",
+      "name": "D365 Segment Rule",
+      "elementName": "d365-segment-rule",
+      "weight": 100,
+      "meta": {
+        "name": "D365 segment",
+        "type": "D365Segment",
+        "icon": "icon-users",
+        "config": {
+          "segments": []
+        }
+      }
+    }
+  ]
+}

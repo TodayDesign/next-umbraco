@@ -1,0 +1,38 @@
+[
+  {
+    "id": "ABCDE-100241",
+    "name": "Aisha Rahman",
+    "email": "aisha.rahman@example.com",
+    "location": "Parkville, VIC",
+    "locationCategory": "metropolitan",
+    "dateOfRegistration": "2025-02-17",
+    "segment": "student"
+  },
+  {
+    "id": "ABCDE-100788",
+    "name": "Tom Nguyen",
+    "email": "tom.nguyen@example.com",
+    "location": "Bendigo, VIC",
+    "locationCategory": "regional",
+    "dateOfRegistration": "2022-07-04",
+    "segment": "junior-doctor"
+  },
+  {
+    "id": "ABCDE-101532",
+    "name": "Priya Venkatesan",
+    "email": "priya.venkatesan@example.com",
+    "location": "Broome, WA",
+    "locationCategory": "remote",
+    "dateOfRegistration": "2009-03-30",
+    "segment": "senior-doctor"
+  },
+  {
+    "id": "ABCDE-102019",
+    "name": "Margaret Whitlock",
+    "email": "margaret.whitlock@example.com",
+    "location": "Hobart, TAS",
+    "locationCategory": "metropolitan",
+    "dateOfRegistration": "1987-11-09",
+    "segment": "retired-doctor"
+  }
+]

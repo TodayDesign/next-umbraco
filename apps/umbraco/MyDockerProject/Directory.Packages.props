@@ -1,0 +1,17 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageFloatingVersionsEnabled>true</CentralPackageFloatingVersionsEnabled>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="Umbraco.Cms" Version="18.0.2" />
+    <PackageVersion Include="Umbraco.Engage" Version="18.0.0" />
+    <PackageVersion Include="Umbraco.Engage.Headless" Version="18.0.0" />
+    <PackageVersion Include="Umbraco.Cms.DevelopmentMode.Backoffice" Version="18.0.2" />
+    <PackageVersion Include="Microsoft.ICU.ICU4C.Runtime" Version="72.1.0.3" />
+    <!-- Validates the X-Member-Claims JWT. Already present transitively via Umbraco's
+         OpenIddict dependency; referenced explicitly so the version is deterministic. -->
+    <PackageVersion Include="Microsoft.IdentityModel.JsonWebTokens" Version="8.16.0" />
+    <PackageVersion Include="uSync" Version="18.0.3" />
+  </ItemGroup>
+</Project>

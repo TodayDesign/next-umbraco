@@ -1,0 +1,32 @@
+[
+  {
+    "code": "student",
+    "name": "Student",
+    "description": "Medical student or prevocational doctor exploring general practice as a career."
+  },
+  {
+    "code": "junior-doctor",
+    "name": "Junior Doctor",
+    "description": "GP in training or recently fellowed — registrar through to first years of practice."
+  },
+  {
+    "code": "senior-doctor",
+    "name": "Senior Doctor",
+    "description": "Established GP, often supervising, examining or leading a practice."
+  },
+  {
+    "code": "retired-doctor",
+    "name": "Retired Doctor",
+    "description": "Retired or transitioning out of clinical practice; retains College membership."
+  },
+  {
+    "code": "famous-doctor",
+    "name": "Famous Doctor",
+    "description": "Celebrity doctor, spends more time on TV than in practice; clinical practice; retains College membership."
+  },
+  {
+    "code": "terrible-doctor",
+    "name": "Terrible Doctor",
+    "description": "Terrible doctor, spends more time at the beach in practice."
+  }
+]

@@ -1,0 +1,12 @@
+# Live database + runtime data (persisted via Docker volumes, NOT committed)
+_data/
+_mssql/
+_db-backup/
+
+# Build artifacts
+**/bin/
+**/obj/
+
+# uSync: the schema files ARE committed (source of truth for another machine).
+# But uSync writes a rename/delete tracking folder we don't need in git:
+uSync/v*/usync.*.json

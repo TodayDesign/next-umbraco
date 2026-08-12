@@ -1,0 +1,17 @@
+{
+  "extends": "@repo/typescript-config/react-library.json",
+  "compilerOptions": {
+    // This package is consumed from source and bundled by Vite/Next, not emitted
+    // by tsc, so use bundler resolution (extensionless relative imports).
+    "module": "Preserve",
+    "moduleResolution": "Bundler",
+    "noEmit": true,
+    // Vite/esbuild reads this and cannot parse JSX left as `preserve`.
+    "jsx": "react-jsx",
+    "paths": {
+      "@workspace/ui/*": ["./src/*"]
+    }
+  },
+  "include": ["."],
+  "exclude": ["node_modules", "dist", "storybook-static", "postcss.config.mjs"]
+}

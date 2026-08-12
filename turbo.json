@@ -1,0 +1,28 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "ui": "tui",
+  "globalEnv": ["CI", "NODE_ENV"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "env": [
+        "CRM_BASE_URL",
+        "MEMBER_CLAIMS_SECRET",
+        "NEXT_PUBLIC_UMBRACO_URL",
+        "PORT",
+        "SESSION_SECRET",
+        "UMBRACO_DELIVERY_API_KEY",
+        "UMBRACO_PREVIEW_SECRET"
+      ],
+      "inputs": ["$TURBO_DEFAULT$", ".env*"],
+      "outputs": [".next/**", "!.next/cache/**"]
+    },
+    "start": {
+      "dependsOn": ["^start"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    }
+  }
+}
